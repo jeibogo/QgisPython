@@ -1,0 +1,50 @@
+---
+title: "Ejercicios  script con python en Qgis"
+author: "Jeison Bogota"
+date: today
+format:
+  html:
+    theme: cosmo
+    toc: true
+  pdf:
+    toc: true
+    number-sections: false
+    colorlinks: true
+---
+
+# Uso de Qgis y scripts de Python
+
+En la practica, se descargó un archvo zip con distintos archivos. Se utiliza un shapefile y sus atributos. En propiedades dentro de la capa Qgis se puede seleccionar y eliminar uno de ellos. Con Python y la termnal interna de Qgis se puede automatizar dicha accion:
+
+el codigo para esto es:
+
+```{python}
+#| eval: false
+
+
+layer = iface.activeLayer()
+
+
+iface.vectorLayerTools().startEditing(layer)
+
+
+layer.deleteAttribute(1)
+
+
+iface.vectorLayerTools().stopEditing(layer)
+
+```
+
+Se obtiene el siguente resultado:
+
+![Pantallazo de resultado de utilizar script de pyton en Qgis para eliminar una columna o atributo de la capa seleccionada](./2026-05-05 11-06-59.png)
+
+En un segundo script, la idea es utilizar distancias entre coordenadas. Los resultados son los siguientes:
+
+![Pantallazo de resultado de utilizar script de pyton en Qgis para encontrar la distancia entre dos coordenadas](./2026-05-05 13-23-05.png)
+
+Se obtiene la distancia en metros, pero al parecer la version de Qgis no contiene estas funciones de cambio inmediato de unidades. Se esta trabajando en un entorno Linux Ubuntu 22.04 y version de Qgis 3.22.
+
+
+
+
